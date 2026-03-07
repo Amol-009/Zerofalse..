@@ -1,43 +1,14 @@
-'use client';
 
-import { cn } from '@/lib/utils';
-import React from 'react';
+"use client";
 
-interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
-  value: number;
-  max?: number;
-  color?: 'primary' | 'success' | 'warning' | 'danger';
-}
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-const colorClasses = {
-  primary: 'bg-primary',
-  success: 'bg-success',
-  warning: 'bg-warning',
-  danger: 'bg-secondary',
-};
+const Progress = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & { value?: number }>(({ className, value, ...props }, ref) => (
+  <div ref={ref} className={cn("relative h-4 w-full overflow-hidden rounded-full bg-surface-elevated", className)} {...props}>
+    <div className="h-full w-full flex-1 bg-primary transition-all" style={{ transform: `translateX(-${100 - (value || 0)}%)` }} />
+  </div>
+));
+Progress.displayName = "Progress";
 
-const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
-  ({ value, max = 100, color = 'primary', className, ...props }, ref) => {
-    const percentage = Math.min((value / max) * 100, 100);
-
-    return (
-      <div
-        ref={ref}
-        className={cn('w-full bg-surface-elevated rounded-full h-2 overflow-hidden', className)}
-        role="progressbar"
-        aria-valuenow={value}
-        aria-valuemin={0}
-        aria-valuemax={max}
-        {...props}
-      >
-        <div
-          className={cn(colorClasses[color], 'h-2 rounded-full transition-all duration-300')}
-          style={{ width: `${percentage}%` }}
-        />
-      </div>
-    );
-  }
-);
-Progress.displayName = 'Progress';
-
-export default Progress;
+export { Progress };
