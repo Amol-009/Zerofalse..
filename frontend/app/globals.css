@@ -1,13 +1,21 @@
 
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  --color-background: #0a0a0f;
-  --color-surface: #15151f;
-  --color-surface-elevated: #1e1e2e;
-  --color-primary: #00d9ff;
-  --color-primary-dark: #00a8cc;
-  --color-secondary: #ff3366;
+:root {
+  --background: #0a0a0f;
+  --surface: #15151f;
+  --surface-elevated: #1e1e2e;
+  --primary: #00d9ff;
+  --primary-dark: #00a8cc;
+  --secondary: #ff3366;
+  --success: #00ff88;
+  --warning: #ffaa00;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-muted: #888888;
+  --border: #333333;
   --color-success: #00e676;
   --color-warning: #ffb300;
   --color-text-primary: #ffffff;
@@ -30,7 +38,7 @@
 }
 
 @layer utilities {
-  .text-gradient { @apply bg-clip-text text-transparent bg-linear-to-r from-primary to-primary-dark; }
+  .text-gradient { @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-dark; }
   .glow-primary { box-shadow: 0 0 20px rgba(0, 217, 255, 0.3); }
   .glow-secondary { box-shadow: 0 0 20px rgba(255, 51, 102, 0.3); }
   .glass { @apply bg-surface/80 backdrop-blur-xl border border-border; }

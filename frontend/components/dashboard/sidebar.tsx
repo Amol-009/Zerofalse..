@@ -24,10 +24,9 @@ export function DashboardSidebar() {
         <div className="flex h-16 items-center justify-between px-4 border-b border-border">
           {!collapsed && (
             <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify
-
-
-              <Shield className="w-5 h-5 text-primary" />
+              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                <Shield className="w-5 h-5 text-primary" />
+              </div>
               <span className="font-bold text-lg">ZEROFALSE</span>
             </Link>
           )}
