@@ -1,5 +1,4 @@
 
-// File: app/page.tsx
 import { Navbar } from "@/components/marketing/navbar";
 import { Hero } from "@/components/marketing/hero";
 import { ProblemSection } from "@/components/marketing/problem-section";
@@ -12,19 +11,18 @@ import { Footer } from "@/components/marketing/footer";
 
 export default function LandingPage() {
   return (
-      <div className="min-h-screen bg-background">
-            <Navbar />
-                  <main>
-                          <Hero />
-                                  <ProblemSection />
-                                          <FeatureDemo />
-                                                  <HowItWorks />
-                                                          <SocialProof />
-                                                                  <Pricing />
-                                                                          <CTASection />
-                                                                                </main>
-                                                                                      <Footer />
-                                                                                          </div>
-                                                                                            );
-                                                                                            }
-                                                                                            
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main>
+        <Hero />
+        <ProblemSection />
+        <FeatureDemo />
+        <HowItWorks />
+        <SocialProof />
+        <Pricing />
+        <CTASection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
