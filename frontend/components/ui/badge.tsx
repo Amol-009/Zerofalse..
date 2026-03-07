@@ -1,36 +1,27 @@
-'use client';
 
-import { cn } from '@/lib/utils';
-import React from 'react';
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-type BadgeVariant = 'default' | 'success' | 'warning' | 'danger' | 'info' | 'outline';
+const badgeVariants = cva(
+  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors",
+  {
+    variants: {
+      variant: {
+        default: "border-transparent bg-primary text-primary-foreground",
+        secondary: "border-transparent bg-secondary text-secondary-foreground",
+        destructive: "border-transparent bg-destructive text-destructive-foreground",
+        outline: "text-foreground"
+      }
+    },
+    defaultVariants: { variant: "default" }
+  }
+);
 
-interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: BadgeVariant;
+export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {}
+
+function Badge({ className, variant, ...props }: BadgeProps) {
+  return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
 }
 
-const variantClasses: Record<BadgeVariant, string> = {
-  default: 'bg-surface text-text-secondary border border-border',
-  success: 'bg-success/20 text-success',
-  warning: 'bg-warning/20 text-warning',
-  danger: 'bg-secondary/20 text-secondary',
-  info: 'bg-primary/20 text-primary',
-  outline: 'border border-primary text-primary',
-};
-
-const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  ({ variant = 'default', className, ...props }, ref) => (
-    <span
-      ref={ref}
-      className={cn(
-        'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium transition-colors',
-        variantClasses[variant],
-        className
-      )}
-      {...props}
-    />
-  )
-);
-Badge.displayName = 'Badge';
-
-export default Badge;
+export { Badge, badgeVariants };
