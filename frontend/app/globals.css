@@ -1,38 +1,37 @@
-/* File: app/globals.css */
+
 @import "tailwindcss";
 
 @theme {
   --color-background: #0a0a0f;
-    --color-surface: #15151f;
-      --color-surface-elevated: #1e1e2e;
-        --color-primary: #00d9ff;
-          --color-primary-dark: #00a8cc;
-            --color-secondary: #ff3366;
-              --color-success: #00e676;
-                --color-warning: #ffb300;
-                  --color-text-primary: #ffffff;
-                    --color-text-secondary: #8b8b9e;
-                      --color-text-muted: #5b5b6e;
-                        --color-border: #2a2a3e;
-                          
-                            --font-sans: "Inter", system-ui, sans-serif;
-                              --font-mono: "JetBrains Mono", monospace;
-                                
-                                  --radius-sm: 0.375rem;
-                                    --radius-md: 0.5rem;
-                                      --radius-lg: 0.75rem;
-                                      }
+  --color-surface: #15151f;
+  --color-surface-elevated: #1e1e2e;
+  --color-primary: #00d9ff;
+  --color-primary-dark: #00a8cc;
+  --color-secondary: #ff3366;
+  --color-success: #00e676;
+  --color-warning: #ffb300;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #8b8b9e;
+  --color-text-muted: #5b5b6e;
+  --color-border: #2a2a3e;
+  
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
 
-                                      @layer base {
-                                        * { @apply border-border; }
-                                          body { @apply bg-background text-text-primary antialiased; }
-                                            ::selection { @apply bg-primary/30 text-primary; }
-                                            }
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-text-primary antialiased; }
+  ::selection { @apply bg-primary/30 text-primary; }
+}
 
-                                            @layer utilities {
-                                              .text-gradient { @apply bg-clip-text text-transparent bg-linear-to-r from-primary to-primary-dark; }
-                                                .glow-primary { box-shadow: 0 0 20px rgba(0, 217, 255, 0.3); }
-                                                  .glow-secondary { box-shadow: 0 0 20px rgba(255, 51, 102, 0.3); }
-                                                    .glass { @apply bg-surface/80 backdrop-blur-xl border border-border; }
-                                                    }
-                                                    
+@layer utilities {
+  .text-gradient { @apply bg-clip-text text-transparent bg-linear-to-r from-primary to-primary-dark; }
+  .glow-primary { box-shadow: 0 0 20px rgba(0, 217, 255, 0.3); }
+  .glow-secondary { box-shadow: 0 0 20px rgba(255, 51, 102, 0.3); }
+  .glass { @apply bg-surface/80 backdrop-blur-xl border border-border; }
+}
