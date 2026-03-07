@@ -1,28 +1,25 @@
-'use client';
 
-import { cn } from '@/lib/utils';
-import React from 'react';
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  glass?: boolean;
-  elevated?: boolean;
-}
+const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn("rounded-xl border border-border bg-surface text-text-primary shadow-sm", className)} {...props} />
+));
+Card.displayName = "Card";
 
-const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, glass = false, elevated = false, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(
-        'rounded-lg border border-border transition-all duration-300',
-        glass ? 'glass' : 'bg-surface',
-        elevated && 'bg-surface-elevated shadow-lg',
-        'hover:shadow-lg hover:border-primary/30',
-        className
-      )}
-      {...props}
-    />
-  )
-);
-Card.displayName = 'Card';
+const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn("flex flex-col space-y-1.5 p-6", className)} {...props} />
+));
+CardHeader.displayName = "CardHeader";
 
-export default Card;
+const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(({ className, ...props }, ref) => (
+  <h3 ref={ref} className={cn("text-2xl font-semibold leading-none tracking-tight", className)} {...props} />
+));
+CardTitle.displayName = "CardTitle";
+
+const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn("p-6 pt-0", className)} {...props} />
+));
+CardContent.displayName = "CardContent";
+
+export { Card, CardHeader, CardTitle, CardContent };
